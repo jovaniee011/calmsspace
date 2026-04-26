@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalmSpace - ChatBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('features') }}" class="back-btn">←</a>
+        <div class="logo">Calm<span>Space</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Home</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('about') }}">About us</a>
+            <a href="{{ url_for('logout') }}">Log out</a>
+        </div>
+    </nav>
+
+    <main class="chat-container">
+        <div class="chat-header">
+            <div class="header-info">
+                <div class="header-avatar"></div>
+                <div>
+                    <h3>CalmSpace Guide</h3>
+                    <p>Always here to listen • Active now</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-window" id="chatWindow">
+            <div class="message incoming">
+                <div class="avatar"></div>
+                <div class="content-wrapper">
+                    <div class="sender-name">CalmBot <span class="time">Now</span></div>
+                    <div class="bubble">Hi! I'm CalmSpace. I'm listening. What's on your heart?</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-box">
+            <input type="text" id="userInput" placeholder="Type a message..." autocomplete="off">
+            <button id="sendBtn">➤</button>
+        </div>
+    </main>
+
+    <script>
+        const input = document.getElementById('userInput');
+        const chatWindow = document.getElementById('chatWindow');
+        const sendBtn = document.getElementById('sendBtn');
+
+        function addMsg(text, type) {
+            const now = new Date();
+            const timeStr = now.getHours() + ":" + now.getMinutes().toString().padStart(2, '0');
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+            const name = type === 'incoming' ? 'CalmBot' : 'You';
+            
+            div.innerHTML = `
+                <div class="avatar"></div>
+                <div class="content-wrapper">
+                    <div class="sender-name">${name} <span class="time">${timeStr}</span></div>
+                    <div class="bubble">${text}</div>
+                </div>`;
+            
+            chatWindow.appendChild(div);
+            chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+            return div;
+        }
+
+        async function sendMessage() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMsg(text, 'outgoing');
+            input.value = '';
+            
+            const typingDiv = addMsg("CalmBot is thinking...", 'incoming');
+
+            try {
+                const response = await fetch('/ask_ai', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const data = await response.json();
+                typingDiv.remove();
+                addMsg(data.reply, 'incoming');
+
+            } catch (e) {
+                typingDiv.remove();
+                addMsg("I'm having trouble connecting. Check your internet or terminal.", 'incoming');
+            }
+        }
+
+        sendBtn.onclick = sendMessage;
+        input.onkeypress = (e) => { if(e.key === 'Enter') sendMessage(); };
+    </script>
+</body>
+</html>

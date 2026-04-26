@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalmSpace | Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='signup.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Calm<span>Space</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Home</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('chatbot') }}">ChatBot</a>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('logout') }}" class="logout-link">Log out</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-section">
+            <h1>Calm<span>Space</span></h1>
+            <p>Your safe space, anytime, anywhere.</p>
+        </div>
+
+        <div class="login-card">
+            <h2>“Log in. Breathe out.”</h2>
+            <form action="/login_process" method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <p class="signup-text">Don’t have an Account? <a href="#" id="openSignup">Sign up</a></p>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal-overlay">
+        <div class="signup-card">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>Sign up</h2>
+            <form action="/signup" method="POST">
+                <input type="text" name="full_name" placeholder="Full Name" required>
+                <input type="text" name="username" placeholder="User Name" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                <button type="submit" class="signup-submit-btn">Sign up</button>
+            </form>
+            <p class="footer-text">Already have an account? <a href="#" id="closeSignupLink">Log in</a></p>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('signupModal');
+        const openBtn = document.getElementById('openSignup');
+        const closeBtn = document.getElementById('closeModal');
+        const closeLink = document.getElementById('closeSignupLink');
+
+        // Show Modal
+        openBtn.onclick = (e) => {
+            e.preventDefault();
+            modal.style.display = "flex";
+        }
+
+        // Hide Modal (X button)
+        closeBtn.onclick = () => {
+            modal.style.display = "none";
+        }
+
+        // Hide Modal (Login link)
+        closeLink.onclick = (e) => {
+            e.preventDefault();
+            modal.style.display = "none";
+        }
+
+        // Hide Modal if clicking outside the card
+        window.onclick = (event) => {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

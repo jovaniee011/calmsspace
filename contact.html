@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - CalmSpace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Calm<span>Space</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Home</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('about') }}">About us</a>
+            <a href="{{ url_for('chatbot') }}">ChatBot</a>
+        </div>
+    </nav>
+
+    <main class="contact-page-wrapper">
+        <section class="details-section">
+            <div class="contact-detail-card">
+                <i class="fa-solid fa-location-dot contact-icon"></i>
+                <h3>OUR LOCATION</h3>
+                <p>J.P Bautista, <br>Caloocan City</p>
+            </div>
+
+            <div class="contact-detail-card">
+                <i class="fa-solid fa-phone contact-icon"></i>
+                <h3>PHONE NUMBER</h3>
+                <p>09128856197<br>09273664268</p>
+            </div>
+
+            <div class="contact-detail-card">
+                <i class="fa-solid fa-envelope contact-icon"></i>
+                <h3>EMAIL</h3>
+                <p>bogastojovan@dmcfi.edu.ph<br>rabaciofeter@dmcfi.edu.ph</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="green-form-box">
+                <h2>CONTACT US</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="thankYouModal" class="modal">
+        <div class="modal-content">
+            <i class="fa-solid fa-circle-check success-icon"></i>
+            <h2>Thank You!</h2>
+            <p>Your message has been sent successfully. We'll get back to you soon.</p>
+            <button id="closeModal" class="submit-btn">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const modal = document.getElementById('thankYouModal');
+        const closeBtn = document.getElementById('closeModal');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop the page from refreshing
+
+            const formData = new FormData(this);
+
+            // Send data to the Flask route /contact
+            fetch('/contact', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Show the pop-up
+                    modal.style.display = 'flex';
+                    // Clear the form fields
+                    contactForm.reset();
+                } else {
+                    alert("Something went wrong. Please try again.");
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+
+        // Close the pop-up when clicking the button
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        // Close pop-up if user clicks outside the box
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

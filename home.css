@@ -1,0 +1,189 @@
+:root {
+    --bg-light-green: #d1f2d1; /* Softer mint from image */
+    --brand-green: #1a7a43;    /* The deep forest green from image */
+    --card-bg: #f8f9fa;        /* Light grey-white for the card */
+    --font-main: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: var(--bg-light-green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    /* Rounded bottom corners like the image */
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800; /* Very bold */
+    color: #000;
+}
+
+.logo span, .hero-section h1 span {
+    color: var(--brand-green);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 30px;
+    font-weight: 500;
+}
+
+/* Layout Container */
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-grow: 1;
+    padding: 0 10%;
+}
+
+/* Left Hero Section */
+.hero-section h1 {
+    font-size: 100px; /* Much larger based on image */
+    font-weight: 900;
+    margin: 0;
+    line-height: 0.9;
+}
+
+.hero-section p {
+    font-size: 24px;
+    color: #333;
+    margin-top: 20px;
+    font-weight: 400;
+}
+
+/* Login Card Styling */
+.login-card {
+    background: #ffffff;
+    padding: 60px 40px;
+    border-radius: 40px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03); /* Softer shadow */
+    width: 440px;
+    text-align: center;
+}
+
+.login-card h2 {
+    font-weight: 500;
+    margin-bottom: 40px;
+    font-size: 28px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 18px 25px;
+    margin-bottom: 15px;
+    border-radius: 20px; /* More rounded */
+    border: 1px solid #bcbcbc;
+    font-size: 18px;
+    background-color: #fff;
+    outline: none;
+}
+
+input::placeholder {
+    color: #333;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 18px;
+    background-color: var(--bg-light-green);
+    border: none;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: filter 0.2s;
+}
+
+.login-btn:hover {
+    filter: brightness(0.95);
+}
+
+.signup-text {
+    margin-top: 40px;
+    font-size: 18px;
+    color: #333;
+}
+
+.signup-text a {
+    font-weight: 700;
+    color: #000;
+    text-decoration: none;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: var(--bg-light-green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    border-bottom-left-radius: 20px;    
+    border-bottom-right-radius: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #000;
+}
+
+.logo span, .hero-section h1 span {
+    color: var(--brand-green);
+}
+
+/* Updated Nav Links with Transition and Position */
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease; /* Smooth color transition */
+    position: relative;        /* Required for the absolute underline */
+}
+
+/* Hover effect: Change text color to brand green */
+.nav-links a:hover {
+    color: var(--brand-green);
+}
+
+/* The Animated Underline (Hidden by default) */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--brand-green);
+    transition: width 0.3s ease;
+}
+
+/* Hover effect: Underline grows to 100% */
+.nav-links a:hover::after {
+    width: 100%;
+}
+

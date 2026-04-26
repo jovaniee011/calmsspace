@@ -1,0 +1,207 @@
+:root {
+    --bg-light-green: #d1f2d1;
+    --brand-accent-green: #1a7a43;
+}
+
+/* 1. Global Page Reset */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. Floating Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background-color: var(--bg-light-green);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--brand-accent-green);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 2rem;
+    font-weight: 500;
+}
+
+/* 3. Info Cards Section (Grey Overlapping Boxes) */
+.details-section {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 10%;
+    margin-top: 50px;
+    margin-bottom: -120px; /* Pulls cards over the green box */
+    z-index: 10;
+}
+
+.contact-detail-card {
+    background-color: #ededed; /* Grey background */
+    flex: 1;
+    max-width: 300px;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.contact-icon {
+    font-size: 3rem; /* Using FontAwesome or similar */
+    margin-bottom: 15px;
+}
+
+.contact-detail-card h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* 4. Green Form Section */
+.form-section {
+    background-color: var(--bg-light-green);
+    width: 70%;
+    margin: 0 auto 50px auto;
+    padding: 150px 60px 60px 60px; /* High top padding for overlapping cards */
+    text-align: center;
+}
+
+.form-section h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+/* 5. Input Field Styling */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: none; /* No border for clean white block look */
+    background-color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+.form-group textarea {
+    height: 150px;
+    resize: none;
+}
+
+/* 6. Submit Button */
+.submit-btn {
+    background-color: white;
+    border: 1px solid #999;
+    padding: 10px 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Hover effect for the 3 grey cards */
+.contact-detail-card {
+    /* ... existing styles ... */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Ensures movement is smooth */
+}
+
+.contact-detail-card:hover {
+    transform: translateY(-10px); /* Lifts the card up slightly */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Adds a deeper shadow on hover */
+    background-color: #f5f5f5; /* Lightens the grey slightly to show interaction */
+    cursor: pointer;
+}
+
+/* Update your existing nav-links a style to include a transition */
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 2rem;
+    font-weight: 500;
+    transition: all 0.3s ease; /* Makes the color change smooth */
+    position: relative; /* Necessary for the underline effect */
+}
+
+/* Hover effect: Color change */
+.nav-links a:hover {
+    color: var(--brand-accent-green); /* Changes text to the brand green on hover */
+}
+
+/* Optional: Animated Underline Effect */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--brand-accent-green);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%; /* Line grows from 0 to 100% width on hover */
+}
+
+/* Modal Background */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* Semi-transparent black */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Box */
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: popIn 0.3s ease-out;
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: #4caf50;
+    margin-bottom: 20px;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

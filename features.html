@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalmSpace - Features</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='features.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="back-nav">
+            <a href="{{ url_for('login') }}" class="back-btn"></a>
+        </div>
+        <div class="logo">Calm<span>Space</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Home</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('chatbot') }}">ChatBot</a>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('logout') }}" class="logout-link">Log out</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero-text">
+            <h1>Calm<br><span>Space</span></h1>
+        </div>
+
+        <div class="survey-section">
+    <label class="survey-card">
+        <input type="checkbox" class="hidden-box">
+        <div class="checkmark"></div>
+        <p>Do you feel stressed, anxious and need someone to talk to?</p>
+    </label>
+
+    <label class="survey-card">
+        <input type="checkbox" class="hidden-box">
+        <div class="checkmark"></div>
+        <p>Need to let something out?</p>
+    </label>
+
+    <label class="survey-card">
+        <input type="checkbox" class="hidden-box">
+        <div class="checkmark"></div>
+        <p>Are you feeling overwhelmed?</p>
+    </label>
+
+    <a href="{{ url_for('chatbot') }}" class="start-btn">Get Started</a>
+</div>
+    </main>
+
+</body>
+</html>

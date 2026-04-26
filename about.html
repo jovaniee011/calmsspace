@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CalmSpace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Calm<span>Space</span></div>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Home</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('about') }}">About us</a>
+            <a href="{{ url_for('chatbot') }}">ChatBot</a>
+        </div>
+    </nav>
+
+    <header class="header-banner">
+        <h1>ABOUT US</h1>
+    </header>
+
+    <main class="content-container">
+        <div class="about-card">
+            <p class="intro-text">
+               Calmspace is an AI-powered digital platform designed to provide comfort, emotional support, and a safe space for individuals experiencing stress, anxiety, and everyday pressures. Our goal is to create a judgment-free environment where users can freely express their thoughts and feelings anytime, anywhere. By combining technology with empathy, Calmspace offers meaningful conversations that promote mental well-being and emotional balance.
+
+            <section class="mission-vision">
+                <h3>Mission</h3>
+                <p>Our mission is to deliver accessible, reliable, and compassionate emotional support through AI technology. Calmspace aims to help individuals manage stress, reduce anxiety, and feel heard by providing a safe and supportive digital companion available 24/7.</p>
+
+                <h3>Vision</h3>
+                <p>Our vision is to become a leading digital mental wellness platform that empowers individuals worldwide to prioritize their emotional health. We strive to normalize conversations about mental well-being and make support easily accessible to everyone through innovative and human-centered technology.</p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

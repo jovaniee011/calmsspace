@@ -1,0 +1,136 @@
+:root {
+    --bg-light-green: #d1f2d1;
+    --brand-dark-green: #063619; /* Darkest green for headers */
+    --brand-accent-green: #1a7a43;
+}
+
+/* General Layout */
+body {
+    margin: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+/* Navbar stays consistent */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background-color: var(--bg-light-green);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--brand-accent-green);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 30px;
+    font-weight: 500;
+}
+
+/* --- ABOUT US SPECIFIC STYLING --- */
+
+/* The large green block at the top */
+.header-banner {
+    background-color: var(--bg-light-green);
+    height: 350px; /* Increased height to match image */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 50px; /* Space for the card to sit on */
+}
+
+.header-banner h1 {
+    font-size: 100px; /* Large bold header */
+    font-weight: 900;
+    color: var(--brand-dark-green);
+    margin: 0;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+/* The container that holds the white card */
+.content-container {
+    display: flex;
+    justify-content: center;
+    margin-top: -120px; /* Higher negative margin for deeper overlap */
+    padding: 0 20px 100px 20px;
+}
+
+/* The white card containing the text */
+.about-card {
+    background-color: white;
+    width: 80%;
+    max-width: 1000px;
+    padding: 60px 80px; /* Generous padding like the image */
+    border: 1px solid #e0e0e0;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Subtle shadow */
+}
+
+.about-card p {
+    font-size: 1.15rem;
+    color: #333;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.about-card h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #000;
+    margin: 40px 0 20px 0;
+    text-transform: capitalize;
+}
+
+/* Responsive fix for smaller screens */
+@media (max-width: 768px) {
+    .header-banner h1 { font-size: 50px; }
+    .about-card { padding: 30px; width: 90%; }
+    .navbar { padding: 20px 30px; }
+}
+
+/* --- UPDATED NAVBAR STYLES --- */
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 30px;
+    font-weight: 500;
+    /* Added for animation */
+    transition: all 0.3s ease; 
+    position: relative;        
+}
+
+/* Hover effect: Text changes to brand accent green */
+.nav-links a:hover {
+    color: var(--brand-accent-green);
+}
+
+/* The Animated Underline */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--brand-accent-green);
+    transition: width 0.3s ease;
+}
+
+/* Underline grows to 100% width on hover */
+.nav-links a:hover::after {
+    width: 100%;
+}
